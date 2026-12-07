@@ -10,7 +10,11 @@ export default function Modal({ abierto, titulo, onCerrar, pequeno = false, chil
 
   useEffect(() => {
     const dialogo = referencia.current;
-    if (abierto && !dialogo.open) dialogo.showModal();
+    if (abierto && !dialogo.open) {
+      dialogo.showModal();
+      // Si el modal tiene un formulario, el cursor empieza en el primer campo
+      dialogo.querySelector('input, select')?.focus();
+    }
     if (!abierto && dialogo.open) dialogo.close();
   }, [abierto]);
 

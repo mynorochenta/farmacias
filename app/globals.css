@@ -576,6 +576,10 @@ a {
   white-space: nowrap;
 }
 
+.contenedor-tabla {
+  overflow-x: auto;
+}
+
 .tabla {
   width: 100%;
   border-collapse: collapse;
@@ -621,6 +625,10 @@ a {
 
 .documento {
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.sin-salto {
   white-space: nowrap;
 }
 
@@ -855,6 +863,18 @@ a {
 
 /* ---------- Pantallas pequeñas ---------- */
 
+/* En pantallas medianas los botones de la tabla muestran solo el ícono */
+@media (max-width: 1200px) {
+  .texto-accion {
+    display: none;
+  }
+
+  .boton-icono {
+    width: 32px;
+    padding: 0;
+  }
+}
+
 @media (max-width: 960px) {
   .lateral {
     transform: translateX(-100%);
@@ -906,8 +926,7 @@ a {
 
 @media (max-width: 720px) {
   .usuario-datos,
-  .separador-vertical,
-  .superior-titulo {
+  .separador-vertical {
     display: none;
   }
 
@@ -972,6 +991,8 @@ a {
   }
 
   .tabla-responsiva tbody td.acciones-col {
+    width: 100%;
+    gap: 4px;
     justify-content: flex-end;
     padding-top: 8px;
   }
@@ -989,6 +1010,16 @@ a {
   .tabla-responsiva tfoot td {
     padding: 0;
     width: auto;
+  }
+
+  .tabla-responsiva .texto-accion {
+    display: inline;
+  }
+
+  .tabla-responsiva .boton-icono {
+    width: auto;
+    padding: 0 10px;
+    border: 1px solid var(--borde);
   }
 
   .tabla-responsiva .ocultar-movil {

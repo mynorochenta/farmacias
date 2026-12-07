@@ -1,6 +1,9 @@
 -- Esquema de la base de datos de Farmacias Galeno.
 -- Se puede ejecutar varias veces: borra las tablas y las vuelve a crear.
 
+-- unaccent permite buscar "lopez" y encontrar "López"
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 DROP TABLE IF EXISTS facturas;
 DROP TABLE IF EXISTS usuarios;
 

@@ -1,7 +1,7 @@
+import PantallaFacturas from '@/components/PantallaFacturas';
+
+export const metadata = { title: 'Facturas | Farmacias Galeno' };
+
 export default function PaginaFacturas() {
-  return (
-    <div className="encabezado-pagina">
-      <h1>Facturas</h1>
-    </div>
-  );
+  return <PantallaFacturas />;
 }
