@@ -4,8 +4,8 @@
   "private": true,
   "description": "Sistema interno de facturación de Farmacias Galeno",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "db:local": "node scripts/db-local.mjs",
     "seed": "node scripts/seed.mjs"
@@ -19,6 +19,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.1",
     "dotenv": "^18.0.10",
     "embedded-postgres": "^17.12.0-beta.19"
   },
