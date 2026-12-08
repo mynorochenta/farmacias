@@ -27,10 +27,10 @@ export default function PaginaLogin() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ usuario, password }),
       });
-      const datos = await respuesta.json();
+      const datos = await respuesta.json().catch(() => ({}));
 
       if (!respuesta.ok) {
-        setError(datos.error || 'No se pudo iniciar sesión.');
+        setError(datos.error || 'El servidor tuvo un error. Intenta de nuevo en unos minutos.');
         setEnviando(false);
         return;
       }

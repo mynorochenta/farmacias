@@ -11,10 +11,20 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Ingresa tu usuario y contraseña.' }, { status: 400 });
   }
 
-  const filas = await consultar(
-    'SELECT id, nombre, usuario, password_hash, rol, activo FROM usuarios WHERE usuario = $1',
-    [String(usuario).trim().toLowerCase()]
-  );
+  let filas;
+  try {
+    filas = await consultar(
+      'SELECT id, nombre, usuario, password_hash, rol, activo FROM usuarios WHERE usuario = $1',
+      [String(usuario).trim().toLowerCase()]
+    );
+  } catch (error) {
+    // El detalle queda en los logs del servidor (en Vercel: pestaña Logs)
+    console.error('Error de base de datos en el login:', error.message);
+    return NextResponse.json(
+      { error: 'No se pudo conectar con la base de datos. Intenta más tarde o avisa a soporte.' },
+      { status: 500 }
+    );
+  }
   const encontrado = filas[0];
 
   // bcrypt compara la contraseña escrita con el hash guardado
